@@ -1,6 +1,6 @@
 const gulp         = require('gulp');
 const rtlcss       = require('gulp-rtlcss');
-const sass         = require('gulp-sass');
+const sass         = require('gulp-sass')(require('sass'));
 const sourcemaps   = require('gulp-sourcemaps');
 const jshint       = require('gulp-jshint');
 const concat       = require('gulp-concat');
@@ -9,7 +9,7 @@ const sort         = require('gulp-sort');
 const wppot        = require('gulp-wp-pot');
 const gettext      = require('gulp-gettext');
 const plumber      = require('gulp-plumber');
-const autoprefixer = require('gulp-autoprefixer');
+const autoprefixer = require('gulp-autoprefixer').default;
 const gutil        = require('gulp-util');
 const rename       = require('gulp-rename');
 const map          = require('map-stream');
@@ -34,13 +34,14 @@ const errorreporter = map(function(file, cb) {
 	cb(null, file);
 });
 
-gulp.task('default', function() {
+gulp.task('default', function(done) {
 	console.log('Use the following commands');
 	console.log('--------------------------');
 	console.log('gulp compile-css    to compile the scss to css');
 	console.log('gulp compile-js     to compile the js to min.js');
 	console.log('gulp watch          to continue watching the files for changes');
 	console.log('gulp wordpress-lang to compile the lsx-blog-customizer.pot, en_EN.po and en_EN.mo');
+	done();
 });
 
 gulp.task('styles', function (done) {
@@ -57,8 +58,8 @@ gulp.task('styles', function (done) {
 			includePaths: ['assets/css/scss']
 		}).on('error', gutil.log))
 		.pipe(autoprefixer({
-			browsers: browserlist,
-			casacade: true
+			overrideBrowserslist: browserlist,
+			cascade: true
 		}))
 		.pipe(sourcemaps.write('maps'))
 		.pipe(gulp.dest('assets/css')),
@@ -78,8 +79,8 @@ gulp.task('styles-rtl', function (done) {
 			includePaths: ['assets/css/scss']
 		}).on('error', gutil.log))
 		.pipe(autoprefixer({
-			browsers: browserlist,
-			casacade: true
+			overrideBrowserslist: browserlist,
+			cascade: true
 		}))
 		.pipe(rtlcss())
 		.pipe(rename({
