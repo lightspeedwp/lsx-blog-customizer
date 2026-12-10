@@ -36,7 +36,8 @@
     "gulp-util": "^3.0.8",
     "gulp-wp-pot": "^2.4.3",
     "jshint": "^2.12.0",
-    "map-stream": "^0.0.7"
+    "map-stream": "^0.0.7",
+    "sass": "^1.109.0"
   },
   "dependencies": {
     "lodash": "^4.17.20",
